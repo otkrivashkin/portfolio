@@ -13,9 +13,14 @@ defaults, so the stack also starts without it.
 
 ```bash
 docker compose up --build      # start (npm run docker:up)
+docker compose up --build -d   # start in the background (npm run docker:up:detached)
+docker compose logs -f         # follow logs of all containers (npm run docker:logs)
 docker compose down            # stop, keep data (npm run docker:down)
 docker compose down -v         # stop and reset the database volume (npm run docker:reset)
 ```
+
+From the repo root, `npm run docker:up` starts all three containers (frontend, backend, Postgres) with one
+command. Note that `npm run dev` is different: it runs frontend and backend directly on the host without Docker.
 
 - Frontend: http://localhost:3000
 - Backend health: http://localhost:3001/api/health

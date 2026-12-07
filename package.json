@@ -12,7 +12,10 @@
     "dev": "concurrently -n frontend,backend -c cyan,magenta \"npm run dev -w frontend\" \"npm run dev -w backend\"",
     "build": "npm run build --workspaces",
     "lint": "npm run lint --workspaces",
-    "db:migrate": "npm run prisma:migrate:deploy -w backend",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down",
+    "docker:reset": "docker compose down -v",
+    "db:migrate":"npm run prisma:migrate:deploy -w backend",
     "db:migrate:dev": "npm run prisma:migrate:dev -w backend"
   },
   "devDependencies": {

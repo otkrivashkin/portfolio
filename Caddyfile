@@ -1,0 +1,12 @@
+# Automatic HTTPS for {$DOMAIN}; DOMAIN is passed by docker-compose.prod.yml
+{$DOMAIN} {
+	encode gzip zstd
+
+	handle /api/* {
+		reverse_proxy backend:3001
+	}
+
+	handle {
+		reverse_proxy frontend:3000
+	}
+}

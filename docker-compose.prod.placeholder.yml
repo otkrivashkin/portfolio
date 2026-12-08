@@ -1,0 +1,64 @@
+# PLACEHOLDER - NOT FOR REAL DEPLOYMENT.
+# Template for the future production stack (GitHub Actions -> Hetzner VPS, images from GHCR,
+# Caddy with automatic HTTPS). It is separate from docker-compose.prod.yml, which stays the
+# current production skeleton. Every value comes from environment variables with dummy
+# defaults; no secrets live in the repo. Fill in every TODO before using it.
+#   docker compose -f docker-compose.prod.placeholder.yml config
+services:
+  # TODO: Postgres as its own container (never bundled in the backend). Set a strong
+  # password in the server .env and decide on a backup strategy for the volume.
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${PLACEHOLDER_POSTGRES_USER:-change-me}
+      POSTGRES_PASSWORD: ${PLACEHOLDER_POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: ${PLACEHOLDER_POSTGRES_DB:-portfolio}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # TODO: replace OWNER/repo in the image with the real GHCR path and pin a release tag.
+  backend:
+    image: ${PLACEHOLDER_BACKEND_IMAGE:-ghcr.io/OWNER/portfolio-backend}:${PLACEHOLDER_IMAGE_TAG:-TAG}
+    restart: unless-stopped
+    environment:
+      PORT: 3001
+      DATABASE_URL: postgresql://${PLACEHOLDER_POSTGRES_USER:-change-me}:${PLACEHOLDER_POSTGRES_PASSWORD:-change-me}@db:5432/${PLACEHOLDER_POSTGRES_DB:-portfolio}?schema=public
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # TODO: replace OWNER/repo in the image with the real GHCR path and pin a release tag.
+  frontend:
+    image: ${PLACEHOLDER_FRONTEND_IMAGE:-ghcr.io/OWNER/portfolio-frontend}:${PLACEHOLDER_IMAGE_TAG:-TAG}
+    restart: unless-stopped
+    depends_on:
+      - backend
+
+  # TODO: set the real domain (DNS must point to the VPS) so Caddy can issue certificates.
+  # Uses the existing Caddyfile unchanged.
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${PLACEHOLDER_DOMAIN:-example.com}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - frontend
+      - backend
+
+volumes:
+  db-data:
+  caddy-data:
+  caddy-config:

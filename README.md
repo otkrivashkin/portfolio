@@ -42,3 +42,10 @@ docker compose -f docker-compose.prod.yml --env-file .env.example config
 Build the images from the repo root with `docker build -f backend/Dockerfile --target prod .` and
 `docker build -f frontend/Dockerfile --target prod --build-arg NEXT_PUBLIC_API_URL=https://<domain>/api .`.
 The CI/CD workflow and server provisioning are not part of this skeleton.
+
+### Placeholder prod compose
+
+`docker-compose.prod.placeholder.yml` is a **placeholder only, not for real deployment**. It is separate from
+`docker-compose.prod.yml` (the skeleton above, unchanged) and uses its own `PLACEHOLDER_*` variables (see
+`.env.example`). Before use, resolve the `TODO` comments in the file: set the real GHCR image names and tag
+(`ghcr.io/OWNER/...:TAG`), strong Postgres credentials, and the domain for Caddy (existing `Caddyfile`).

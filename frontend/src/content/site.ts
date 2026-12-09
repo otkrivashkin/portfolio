@@ -3,7 +3,7 @@ export type Lang = "en" | "uk";
 /** Contact links. Leave a value empty to hide that link. */
 export const contacts = {
   email: "hello@boniho.dev",
-  telegram: "https://t.me/otkrivashkin", // e.g. "https://t.me/your_username"
+  telegram: "https://t.me/ihorbondarenko", // e.g. "https://t.me/your_username"
   linkedin: "https://www.linkedin.com/in/ihorbondarenko/", // e.g. "https://www.linkedin.com/in/your-profile"
   github: "https://github.com/otkrivashkin",
 } as const;

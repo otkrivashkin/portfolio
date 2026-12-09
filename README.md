@@ -49,3 +49,50 @@ The CI/CD workflow and server provisioning are not part of this skeleton.
 `docker-compose.prod.yml` (the skeleton above, unchanged) and uses its own `PLACEHOLDER_*` variables (see
 `.env.example`). Before use, resolve the `TODO` comments in the file: set the real GHCR image names and tag
 (`ghcr.io/OWNER/...:TAG`), strong Postgres credentials, and the domain for Caddy (existing `Caddyfile`).
+
+## Coming-soon stage: deploy to Hetzner
+
+For now only the frontend runs in production, behind Caddy (automatic HTTPS). Files: `deploy/web/compose.yml`
+and `deploy/web/Caddyfile`. The full stack (`docker-compose.prod.yml`) comes later.
+
+### CI/CD (GitHub Actions)
+
+- `.github/workflows/ci.yml`: on every pull request and on pushes to `develop`/`main`: `npm ci`, lint, build,
+  and a test build of the frontend Docker image. Uses no secrets, so it is safe for pull requests from forks.
+- `.github/workflows/deploy.yml`: on pushes to `main` (or run by hand): builds the frontend image, pushes it to
+  GitHub Container Registry as `ghcr.io/<owner>/portfolio-frontend:<sha>` and `:latest`, copies the compose
+  file and Caddyfile to `/opt/portfolio` on the server over SSH, writes `/opt/portfolio/.env`, pulls and
+  restarts, then checks that `https://<DOMAIN>` answers. Roll back by re-running an older successful run.
+- `.github/dependabot.yml`: weekly update PRs for actions, npm and the Docker base image.
+
+### One-time server setup (Ubuntu on a Hetzner VPS)
+
+```bash
+# as root on the new server
+adduser --disabled-password --gecos "" deploy
+install -d -m 700 -o deploy -g deploy /home/deploy/.ssh
+# paste the PUBLIC deploy key (see below) into /home/deploy/.ssh/authorized_keys, owned by deploy, mode 600
+curl -fsSL https://get.docker.com | sh
+usermod -aG docker deploy
+install -d -o deploy -g deploy /opt/portfolio
+ufw allow OpenSSH && ufw allow 80/tcp && ufw allow 443/tcp && ufw allow 443/udp && ufw enable
+```
+
+Also disable SSH password login (`PasswordAuthentication no` in `/etc/ssh/sshd_config`) and keep the Hetzner
+firewall in line with ufw. DNS: `A` records for `boniho.dev` and `www.boniho.dev` pointing to the server IP.
+
+### One-time GitHub setup
+
+1. Make a key pair used only for deploys, on your computer: `ssh-keygen -t ed25519 -f deploy_key -C github-deploy`.
+   The `.pub` file goes to the server (above); the private key goes to GitHub. Never commit either.
+2. Settings > Environments > New environment `production`:
+   - Deployment branches: only `main`.
+   - Variable `DOMAIN` = `boniho.dev`.
+   - Secrets `SSH_HOST` (server IP), `SSH_USER` (`deploy`), `SSH_PRIVATE_KEY` (contents of `deploy_key`),
+     `SSH_KNOWN_HOSTS` (output of `ssh-keyscan -t ed25519 <server-ip>`).
+3. After the first deploy, the package `portfolio-frontend` appears under your GitHub profile > Packages. It is
+   private by default; the workflow logs in to pull it, so it can stay private or be made public.
+
+### Contacts on the page
+
+Edit `frontend/src/content/site.ts`: email, Telegram and LinkedIn links (an empty value hides the link).

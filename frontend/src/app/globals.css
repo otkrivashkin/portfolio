@@ -1,1 +1,64 @@
 @import "tailwindcss";
+
+/* Colour tokens from the Figma design system (color collection, Dark / Light modes) */
+:root {
+  --bg: #f7f8fc;
+  --surface: #ffffff;
+  --line: #d5d9e6;
+  --ink: #0b0d14;
+  --ink-2: #4a5169;
+  --muted: #5b6279;
+  --accent: #0b6b85;
+  --on-accent: #ffffff;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0b10;
+    --surface: #12141c;
+    --line: #2a2e3d;
+    --ink: #f2f4f8;
+    --ink-2: #a9b0c3;
+    --muted: #8a92a8;
+    --accent: #22d3ee;
+    --on-accent: #04121a;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geologica), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+/* The only animation: the headline rises once on load. */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-in {
+  animation: hero-in 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-in {
+    animation: none;
+  }
+}

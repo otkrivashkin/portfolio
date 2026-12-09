@@ -41,8 +41,3 @@ describe('GET /api/health (e2e)', () => {
     });
   });
 });
-
-Note: `postinstall` (`prisma generate`) and the build require `backend/prisma/schema.prisma` and the initial migration, which belong to the [data] subtask and are not included here.
-
-CONTRACT GAPS
-- None.

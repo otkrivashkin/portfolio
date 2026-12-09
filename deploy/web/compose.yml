@@ -1,0 +1,34 @@
+# Coming-soon stage on the Hetzner VPS: Next.js frontend + Caddy (automatic HTTPS).
+# No database or backend yet. The deploy workflow copies this file and the Caddyfile
+# to /opt/portfolio on the server and writes the .env next to them:
+#   DOMAIN=boniho.dev
+#   FRONTEND_IMAGE=ghcr.io/<owner>/portfolio-frontend
+#   IMAGE_TAG=<git sha>
+# Check locally with:
+#   docker compose -f deploy/web/compose.yml --env-file deploy/web/.env.example config
+services:
+  frontend:
+    image: ${FRONTEND_IMAGE:?set FRONTEND_IMAGE}:${IMAGE_TAG:?set IMAGE_TAG}
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - frontend
+
+volumes:
+  caddy-data:
+  caddy-config:

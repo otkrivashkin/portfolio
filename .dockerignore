@@ -1,0 +1,14 @@
+# Keep the build context small and never send secrets or host-installed modules to Docker.
+**/node_modules
+**/.next
+**/dist
+**/coverage
+**/*.tsbuildinfo
+.git
+.github
+.env
+.env.*
+!.env.example
+Claude outputs
+deploy
+*.md

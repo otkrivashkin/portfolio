@@ -12,6 +12,8 @@ type Project = {
   name: string;
   status: string;
   text: string;
+  /** Page of the app on this site, see content/apps. */
+  slug?: string;
 };
 
 type Copy = {
@@ -55,6 +57,7 @@ export const copy: Record<Lang, Copy> = {
         name: "Plated",
         status: "In progress",
         text: "Home cooking app: what's in the fridge, expiry reminders, recipes from what you have.",
+        slug: "plated",
       },
     ],
     contactTitle: "Have a project?",
@@ -88,6 +91,7 @@ export const copy: Record<Lang, Copy> = {
         name: "Plated",
         status: "У розробці",
         text: "Застосунок для домашньої кухні: що є в холодильнику, нагадування про терміни, рецепти з наявного.",
+        slug: "plated",
       },
     ],
     contactTitle: "Маєте проєкт?",

@@ -1,6 +1,9 @@
 import Link from "next/link";
 import type { ReactElement } from "react";
+import { appHref } from "@/content/apps";
 import { contacts, copy, type Lang } from "@/content/site";
+import { SiteHeader } from "./site-header";
+import { focusRing, textLink } from "./ui";
 
 type ContactLink = { label: string; href: string; external: boolean };
 
@@ -14,10 +17,6 @@ function contactLinks(): ContactLink[] {
   return links.filter((link) => link.href !== "" && link.href !== "mailto:");
 }
 
-const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-const textLink = `font-medium underline decoration-line underline-offset-4 transition-colors duration-150 hover:decoration-accent ${focusRing}`;
-
 /**
  * One-screen coming-soon page. On desktop (lg and up) everything fits the viewport:
  * pitch and contact on the left, current projects on the right. Sizes scale with the
@@ -29,24 +28,7 @@ export function ComingSoon({ lang }: { lang: Lang }): ReactElement {
 
   return (
     <div lang={lang} className="flex min-h-dvh flex-col">
-      <header className="border-b border-line">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8">
-          <Link
-            href={lang === "en" ? "/" : "/uk"}
-            className={`font-display text-lg font-bold tracking-tight ${focusRing}`}
-          >
-            boniho<span className="font-mono text-base font-medium text-accent">.dev</span>
-          </Link>
-          <Link
-            href={t.switchHref}
-            hrefLang={lang === "en" ? "uk" : "en"}
-            aria-label={t.switchLabel}
-            className={`rounded-full border border-line px-3 py-1.5 font-mono text-xs tracking-widest text-ink-2 transition-colors duration-150 hover:border-ink-2 hover:text-ink ${focusRing}`}
-          >
-            {t.switchText}
-          </Link>
-        </div>
-      </header>
+      <SiteHeader lang={lang} switchHref={t.switchHref} />
 
       <main className="mx-auto grid w-full max-w-6xl flex-1 content-center gap-12 px-5 py-12 sm:px-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:py-[clamp(1.5rem,5vh,4rem)]">
         <section className="flex flex-col gap-[clamp(1rem,2.6vh,1.75rem)]">
@@ -97,7 +79,15 @@ export function ComingSoon({ lang }: { lang: Lang }): ReactElement {
             {t.projects.map((project) => (
               <li key={project.name} className="border-b border-line py-[clamp(0.875rem,2.2vh,1.25rem)]">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <span className="font-display text-2xl font-semibold tracking-tight">{project.name}</span>
+                  <span className="font-display text-2xl font-semibold tracking-tight">
+                    {project.slug === undefined ? (
+                      project.name
+                    ) : (
+                      <Link href={appHref(project.slug, lang)} className={textLink}>
+                        {project.name}
+                      </Link>
+                    )}
+                  </span>
                   <span className="font-mono text-[11px] uppercase tracking-widest text-muted">
                     {project.status}
                   </span>

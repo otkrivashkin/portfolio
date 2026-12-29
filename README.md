@@ -93,6 +93,16 @@ firewall in line with ufw. DNS: `A` records for `boniho.dev` and `www.boniho.dev
 3. After the first deploy, the package `portfolio-frontend` appears under your GitHub profile > Packages. It is
    private by default; the workflow logs in to pull it, so it can stay private or be made public.
 
+### App pages
+
+Every app has its own pages in English and Ukrainian (`/uk/...`), all built from one content file:
+`/<app>` (presentation), `/<app>/privacy`, `/<app>/terms`, `/<app>/delete-account` and `/<app>/support`.
+Use these links in App Store Connect and Google Play Console.
+
+To add an app: copy `frontend/src/content/apps/plated.ts`, change the texts, add it to the list in
+`frontend/src/content/apps/index.ts` and put the icon and screens in `frontend/public/apps/<app>/`.
+Do not change the address of a released app: installed versions and the stores link to it.
+
 ### Contacts on the page
 
 Edit `frontend/src/content/site.ts`: email, Telegram and LinkedIn links (an empty value hides the link).

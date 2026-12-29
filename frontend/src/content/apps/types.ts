@@ -35,6 +35,8 @@ export type AppCopy = {
   description: string;
   status: string;
   lead: string;
+  /** File in public/apps/<slug>/, in this language. */
+  heroImage: string;
   heroAlt: string;
   previewNote: string;
   features: AppFeature[];
@@ -48,7 +50,6 @@ export type AppEntry = {
   supportEmail: string;
   /** Date of the last change to the privacy policy, terms or deletion page (YYYY-MM-DD). */
   updated: string;
-  heroImage: string;
   /** Store links; a button appears once the value is not empty. */
   stores: { appStore: string; googlePlay: string };
   copy: Record<Lang, AppCopy>;

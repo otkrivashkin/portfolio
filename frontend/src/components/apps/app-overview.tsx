@@ -72,7 +72,7 @@ export function AppOverview({ app, lang }: { app: AppEntry; lang: Lang }): React
             )}
           </div>
           <div className="mx-auto w-full max-w-[17.5rem]">
-            <Screen src={asset(app.heroImage)} alt={t.heroAlt} priority />
+            <Screen src={asset(t.heroImage)} alt={t.heroAlt} priority />
           </div>
         </section>
 

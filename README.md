@@ -100,7 +100,8 @@ Every app has its own pages in English and Ukrainian (`/uk/...`), all built from
 Use these links in App Store Connect and Google Play Console.
 
 To add an app: copy `frontend/src/content/apps/plated.ts`, change the texts, add it to the list in
-`frontend/src/content/apps/index.ts` and put the icon and screens in `frontend/public/apps/<app>/`.
+`frontend/src/content/apps/index.ts` and put `icon.png` in
+`frontend/public/apps/<app>/` and the screens in its `en/` and `uk/` folders (780 x 1688 px).
 Do not change the address of a released app: installed versions and the stores link to it.
 
 ### Contacts on the page

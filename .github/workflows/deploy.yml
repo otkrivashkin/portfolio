@@ -120,7 +120,7 @@ jobs:
           printf 'DOMAIN=%s\nFRONTEND_IMAGE=%s\nIMAGE_TAG=%s\n' "$DOMAIN" "$IMAGE" "$GITHUB_SHA" \
             | ssh app "cat > '$APP_DIR/.env'"
           printf '%s' "$GHCR_TOKEN" | ssh app "docker login ghcr.io -u '$GHCR_USER' --password-stdin"
-          ssh app "cd '$APP_DIR' && docker compose pull && docker compose up -d --remove-orphans; status=\$?; docker logout ghcr.io; docker image prune -f; exit \$status"
+          ssh app "cd '$APP_DIR' && { docker network inspect web >/dev/null 2>&1 || docker network create web; } && docker compose pull && docker compose up -d --remove-orphans && sleep 3 && docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile; status=\$?; docker logout ghcr.io; docker image prune -f; exit \$status"
 
       - name: Check the site answers
         run: curl --fail --silent --show-error --retry 10 --retry-delay 6 --retry-all-errors --output /dev/null "https://$DOMAIN"

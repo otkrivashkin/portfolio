@@ -26,8 +26,16 @@ services:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy-data:/data
       - caddy-config:/config
+    networks:
+      - default
+      - web
     depends_on:
       - frontend
+
+networks:
+  # Shared with other projects on this server (the Plated API). The deploy workflow creates it.
+  web:
+    external: true
 
 volumes:
   caddy-data:

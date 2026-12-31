@@ -93,6 +93,12 @@ firewall in line with ufw. DNS: `A` records for `boniho.dev` and `www.boniho.dev
 3. After the first deploy, the package `portfolio-frontend` appears under your GitHub profile > Packages. It is
    private by default; the workflow logs in to pull it, so it can stay private or be made public.
 
+### Other projects on the same server
+
+Caddy here owns ports 80 and 443. The API of Plated (repository `plated`, folder `infra/`) runs as its own compose
+project and joins the Docker network `web`; the block `api.plated.{$DOMAIN}` in `deploy/web/Caddyfile` sends its
+traffic there. DNS: an `A` record `api.plated` pointing to the same server.
+
 ### App pages
 
 Every app has its own pages in English and Ukrainian (`/uk/...`), all built from one content file:
